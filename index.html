@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مراجعة فصل الضرب - التقييم التفاعلي</title>
+  <style>
+    :root {
+      --bg-outer: #f5efe2;
+      --paper-bg: #fffdf8;
+      --ink: #24303c;
+      --muted: #5e6c78;
+      --sky-bg: #eef7fb;
+      --sky-border: #8bc6dc;
+      --sky-badge: #2c8fb5;
+      --gold-bg: #fdf6e4;
+      --gold-border: #e6c26b;
+      --gold-badge: #c48b1e;
+      --rose-bg: #fdf0f1;
+      --rose-border: #e6a8b0;
+      --rose-badge: #c45c6c;
+      --plum-bg: #f4effa;
+      --plum-border: #bfa8e0;
+      --plum-badge: #7652ad;
+      --ok: #1f7a4c;
+      --bad: #b83232;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 20px 12px 48px;
+      font-family: "Tajawal", "Cairo", "Noto Naskh Arabic", system-ui, sans-serif;
+      background:
+        radial-gradient(circle at 12% 10%, #efe6d1 0, transparent 28%),
+        radial-gradient(circle at 88% 85%, #e6f1f6 0, transparent 30%),
+        var(--bg-outer);
+      color: var(--ink);
+    }
+
+    .sheet {
+      max-width: 840px;
+      margin: 0 auto;
+      background: var(--paper-bg);
+      border: 4px solid #d7c39a;
+      border-radius: 24px;
+      padding: 22px 20px 28px;
+      box-shadow: 0 14px 36px rgba(36, 48, 60, 0.10);
+    }
+
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .student-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #fff;
+      border: 2px solid #d7c39a;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-weight: 700;
+    }
+
+    .student-box input {
+      border: none;
+      outline: none;
+      font-family: inherit;
+      font-size: 1rem;
+      width: 190px;
+      background: transparent;
+      color: var(--ink);
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    button {
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.95rem;
+      border: none;
+      border-radius: 12px;
+      padding: 10px 16px;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    button:active { transform: scale(0.97); }
+    .btn-check { background: #24303c; color: #fff; }
+    .btn-reset { background: #f8ecec; color: #9c2b2b; border: 1.5px solid #e2b4b4; }
+
+    .banner {
+      text-align: center;
+      background: linear-gradient(180deg, #fff7df 0%, #f5e5b8 100%);
+      border: 2.5px solid #cfa959;
+      border-radius: 18px;
+      padding: 14px 18px;
+      margin: 8px auto 20px;
+      max-width: 560px;
+      box-shadow: 0 5px 0 #d5b46c;
+    }
+
+    .banner h1 { margin: 0; font-size: 1.85rem; color: #1f2d3a; }
+    .banner .subtitle { margin-top: 4px; font-size: 1rem; font-weight: 700; color: #5b4924; }
+    .banner .mode-tag {
+      display: inline-block;
+      margin-top: 8px;
+      background: #24303c;
+      color: #fff;
+      font-size: 0.85rem;
+      padding: 3px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .card {
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 16px;
+      border: 2px solid;
+    }
+
+    .card-sky { background: var(--sky-bg); border-color: var(--sky-border); }
+    .card-gold { background: var(--gold-bg); border-color: var(--gold-border); }
+    .card-rose { background: var(--rose-bg); border-color: var(--rose-border); }
+    .card-plum { background: var(--plum-bg); border-color: var(--plum-border); }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      font-weight: 800;
+      font-size: 1.12rem;
+    }
+
+    .badge {
+      color: #fff;
+      border-radius: 10px;
+      padding: 3px 10px;
+      font-size: 0.95rem;
+    }
+
+    .card-sky .badge { background: var(--sky-badge); }
+    .card-gold .badge { background: var(--gold-badge); }
+    .card-rose .badge { background: var(--rose-badge); }
+    .card-plum .badge { background: var(--plum-badge); }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+    }
+
+    .vertical-mult {
+      background: #fff;
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      border: 1.5px dashed #9ec8da;
+    }
+
+    .mult-table {
+      font-size: 1.65rem;
+      font-weight: 800;
+      line-height: 1.5;
+      text-align: left;
+      direction: ltr;
+      min-width: 120px;
+    }
+
+    .mult-line {
+      border-bottom: 3px solid var(--ink);
+      padding-bottom: 4px;
+    }
+
+    .row-flex {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      background: #fff;
+      border-radius: 14px;
+      padding: 14px;
+      font-size: 1.12rem;
+      font-weight: 700;
+    }
+
+    input.ans {
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: 700;
+      text-align: center;
+      border: 2px solid #b8c5cf;
+      border-radius: 10px;
+      padding: 6px 10px;
+      width: 90px;
+      background: #fcfefe;
+      color: var(--ink);
+    }
+
+    input.ans.wide { width: 140px; }
+    input.ans.correct { border-color: var(--ok); background: #eaf8f0; }
+    input.ans.wrong { border-color: var(--bad); background: #fdecec; }
+
+    .mcq-item {
+      background: #fff;
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 10px;
+      border: 1.5px solid #dfd3ee;
+    }
+
+    .mcq-q { font-weight: 800; margin-bottom: 10px; font-size: 1.06rem; }
+
+    .options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 8px;
+    }
+
+    .opt-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #faf7fd;
+      border: 1.5px solid #d5c5eb;
+      border-radius: 10px;
+      padding: 8px 10px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .opt-label.correct { border-color: var(--ok); background: #eaf8f0; color: var(--ok); }
+    .opt-label.wrong { border-color: var(--bad); background: #fdecec; color: var(--bad); }
+
+    /* بطاقة التميز والشكر الجديدة (Certificate Card) */
+    .result-overlay {
+      display: none;
+      margin-top: 22px;
+      animation: popIn 0.35s ease;
+    }
+    .result-overlay.show { display: block; }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.95) translateY(10px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .cert-card {
+      background: linear-gradient(135deg, #fffdf5 0%, #f4efe0 50%, #edf6f9 100%);
+      border: 3px solid #cfa959;
+      border-radius: 24px;
+      padding: 26px 22px;
+      text-align: center;
+      position: relative;
+      box-shadow: 0 12px 28px rgba(36, 48, 60, 0.14);
+      overflow: hidden;
+    }
+
+    .cert-ribbon {
+      display: inline-block;
+      background: linear-gradient(90deg, #b88928, #e0b95a, #b88928);
+      color: #fff;
+      font-weight: 900;
+      font-size: 1rem;
+      padding: 6px 22px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      box-shadow: 0 3px 10px rgba(184, 137, 40, 0.35);
+    }
+
+    .cert-title {
+      font-size: 1.7rem;
+      font-weight: 900;
+      color: #1e3a4c;
+      margin: 4px 0 8px;
+    }
+
+    .cert-student {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #8c6414;
+      margin-bottom: 12px;
+    }
+
+    .cert-score-circle {
+      width: 118px;
+      height: 118px;
+      border-radius: 50%;
+      margin: 0 auto 14px;
+      background: linear-gradient(135deg, #1f7a4c, #2ea367);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border: 5px solid #fff;
+      box-shadow: 0 6px 18px rgba(31, 122, 76, 0.3);
+    }
+
+    .cert-score-circle .big { font-size: 2rem; font-weight: 900; line-height: 1; }
+    .cert-score-circle .small { font-size: 0.9rem; font-weight: 700; opacity: 0.9; margin-top: 2px; }
+
+    .cert-level {
+      font-size: 1.2rem;
+      font-weight: 900;
+      color: #1f7a4c;
+      margin-bottom: 6px;
+    }
+
+    .cert-thanks {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #364552;
+      max-width: 540px;
+      margin: 0 auto 14px;
+      line-height: 1.7;
+    }
+
+    .cert-footer {
+      border-top: 2px dashed #d5c191;
+      padding-top: 10px;
+      font-weight: 800;
+      color: #5b4924;
+      font-size: 0.98rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="sheet">
+    <div class="top-bar">
+      <div class="student-box">
+        <label for="studentName">الاسم:</label>
+        <input id="studentName" type="text" placeholder="اكتبي اسمكِ هنا" />
+      </div>
+      <div class="toolbar">
+        <button class="btn-check" onclick="checkAnswers()">إرسال الحل وإظهار النتيجة</button>
+        <button class="btn-reset" onclick="resetSheet()">إعادة المحاولة</button>
+      </div>
+    </div>
+
+    <div class="banner">
+      <h1>مراجعة فصل الضرب</h1>
+      <div class="subtitle">إشراف المعلمة: ندى الغفيص</div>
+      <div class="mode-tag">نسخة التقييم (بدون حلول)</div>
+    </div>
+
+    <!-- السؤال الأول -->
+    <section class="card card-sky">
+      <div class="card-head">
+        <span class="badge">١</span>
+        <span>السؤال الأول: أوجد ناتج ما يأتي:</span>
+      </div>
+      <div class="two-col">
+        <div class="vertical-mult">
+          <div class="mult-table">
+            <div>٤٦</div>
+            <div class="mult-line">× ٣٢</div>
+          </div>
+          <input id="q1a" class="ans wide" type="text" inputmode="numeric" placeholder="الناتج" />
+        </div>
+        <div class="vertical-mult">
+          <div class="mult-table">
+            <div>٥٣</div>
+            <div class="mult-line">× ٢٤</div>
+          </div>
+          <input id="q1b" class="ans wide" type="text" inputmode="numeric" placeholder="الناتج" />
+        </div>
+      </div>
+    </section>
+
+    <!-- السؤال الثاني -->
+    <section class="card card-gold">
+      <div class="card-head">
+        <span class="badge">٢</span>
+        <span>السؤال الثاني: قدّر ناتج ما يأتي مستعملاً التقريب أو الأعداد المتناغمة:</span>
+      </div>
+      <div class="row-flex">
+        <span>١٢ × ٤٨ =</span>
+        <input id="q2a" class="ans" type="text" inputmode="numeric" placeholder="العدد ١" />
+        <span>×</span>
+        <input id="q2b" class="ans" type="text" inputmode="numeric" placeholder="العدد ٢" />
+        <span>=</span>
+        <input id="q2c" class="ans" type="text" inputmode="numeric" placeholder="التقدير" />
+      </div>
+    </section>
+
+    <!-- السؤال الثالث -->
+    <section class="card card-rose">
+      <div class="card-head">
+        <span class="badge">٣</span>
+        <span>السؤال الثالث: استعمل خاصية التوزيع لإيجاد الناتج ذهنياً:</span>
+      </div>
+      <div class="two-col">
+        <div class="row-flex">
+          <span>٣ × (٣٠ + ٢) =</span>
+          <input id="q3a" class="ans" type="text" inputmode="numeric" placeholder="الناتج" />
+        </div>
+        <div class="row-flex">
+          <span>٤ × (٢٠ + ٥) =</span>
+          <input id="q3b" class="ans" type="text" inputmode="numeric" placeholder="الناتج" />
+        </div>
+      </div>
+    </section>
+
+    <!-- السؤال الرابع -->
+    <section class="card card-plum">
+      <div class="card-head">
+        <span class="badge">٤</span>
+        <span>السؤال الرابع: اختر الإجابة الصحيحة فيما يأتي:</span>
+      </div>
+
+      <div class="mcq-item" data-answer="٤٨٠٠">
+        <div class="mcq-q">١) ما ناتج ضرب ٦٠ × ٨٠ ذهنياً؟</div>
+        <div class="options">
+          <label class="opt-label"><input type="radio" name="q4_1" value="٤٨٠" /> أ) ٤٨٠</label>
+          <label class="opt-label"><input type="radio" name="q4_1" value="٤٨٠٠" /> ب) ٤٨٠٠</label>
+          <label class="opt-label"><input type="radio" name="q4_1" value="١٤٠" /> ج) ١٤٠</label>
+          <label class="opt-label"><input type="radio" name="q4_1" value="٤٨٠٠٠" /> د) ٤٨٠٠٠</label>
+        </div>
+      </div>
+
+      <div class="mcq-item" data-answer="٣٦٠">
+        <div class="mcq-q">٢) شاركت ١٢ فرقة في حملة خيرية، وكل فرقة تضم ٣٠ متطوعاً. فما عدد المتطوعين؟</div>
+        <div class="options">
+          <label class="opt-label"><input type="radio" name="q4_2" value="١٥٠" /> أ) ١٥٠</label>
+          <label class="opt-label"><input type="radio" name="q4_2" value="٣٦٠" /> ب) ٣٦٠</label>
+          <label class="opt-label"><input type="radio" name="q4_2" value="٣٠٠" /> ج) ٣٠٠</label>
+          <label class="opt-label"><input type="radio" name="q4_2" value="٤٢٠" /> د) ٤٢٠</label>
+        </div>
+      </div>
+
+      <div class="mcq-item" data-answer="٣٢">
+        <div class="mcq-q">٣) لدى سارة ١٦ قصة، ولدى ليلى مثلاً ما لدى سارة. كم قصة لدى ليلى؟</div>
+        <div class="options">
+          <label class="opt-label"><input type="radio" name="q4_3" value="١٨" /> أ) ١٨</label>
+          <label class="opt-label"><input type="radio" name="q4_3" value="٣٢" /> ب) ٣٢</label>
+          <label class="opt-label"><input type="radio" name="q4_3" value="٤٨" /> ج) ٤٨</label>
+          <label class="opt-label"><input type="radio" name="q4_3" value="٨" /> د) ٨</label>
+        </div>
+      </div>
+    </section>
+
+    <!-- بطاقة التميز والشكر الجديدة -->
+    <div id="resultOverlay" class="result-overlay">
+      <div class="cert-card">
+        <div class="cert-ribbon">★ وسام التميز والإنجاز ★</div>
+        <div class="cert-title">شهادة شكر وتقدير</div>
+        <div id="certStudent" class="cert-student">الطالبة المتميزة</div>
+        <div class="cert-score-circle">
+          <div id="certScoreBig" class="big">١٠</div>
+          <div class="small">من ١٠</div>
+        </div>
+        <div id="certLevel" class="cert-level">إتقان استثنائي</div>
+        <div id="certThanks" class="cert-thanks">
+          شكراً لكِ على اجتهادكِ الرائع ومثابرتكِ في حل مراجعة فصل الضرب. أنتِ مصدر فخر دائم، واصلي هذا التألق!
+        </div>
+        <div class="cert-footer">مع خالص التقدير — المعلمة: ندى الغفيص</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const ARABIC_DIGITS = "٠١٢٣٤٥٦٧٨٩";
+    const WESTERN_DIGITS = "0123456789";
+
+    function normalizeNum(str) {
+      return (str || "")
+        .trim()
+        .replace(/[٠-٩]/g, d => WESTERN_DIGITS[ARABIC_DIGITS.indexOf(d)])
+        .replace(/[،,\s]/g, "");
+    }
+
+    function toArabicNum(n) {
+      return String(n).replace(/[0-9]/g, d => ARABIC_DIGITS[Number(d)]);
+    }
+
+    function markInput(id, expectedList) {
+      const el = document.getElementById(id);
+      const val = normalizeNum(el.value);
+      const ok = expectedList.includes(val);
+      el.classList.remove("correct", "wrong");
+      el.classList.add(ok ? "correct" : "wrong");
+      return ok ? 1 : 0;
+    }
+
+    function checkAnswers() {
+      let rawScore = 0;
+      const maxRaw = 10;
+
+      rawScore += markInput("q1a", ["1472"]);
+      rawScore += markInput("q1b", ["1272"]);
+      rawScore += markInput("q2a", ["10", "12"]);
+      rawScore += markInput("q2b", ["50"]);
+      rawScore += markInput("q2c", ["500", "600"]);
+      rawScore += markInput("q3a", ["96"]);
+      rawScore += markInput("q3b", ["100"]);
+
+      document.querySelectorAll(".mcq-item").forEach(item => {
+        const expected = item.dataset.answer;
+        const labels = item.querySelectorAll(".opt-label");
+        let chosen = null;
+
+        labels.forEach(lbl => {
+          lbl.classList.remove("correct", "wrong");
+          const input = lbl.querySelector("input");
+          if (input.checked) chosen = input.value;
+          if (input.value === expected) lbl.classList.add("correct");
+        });
+
+        if (chosen === expected) {
+          rawScore += 1;
+        } else if (chosen !== null) {
+          labels.forEach(lbl => {
+            if (lbl.querySelector("input").value === chosen) lbl.classList.add("wrong");
+          });
+        }
+      });
+
+      const name = document.getElementById("studentName").value.trim() || "الطالبة المتميزة";
+      document.getElementById("certStudent").textContent = `للطالبة: ${name}`;
+      document.getElementById("certScoreBig").textContent = toArabicNum(rawScore);
+
+      let level = "بداية موفقة";
+      let thanks = "شكراً لكِ على محاولتكِ ومشاركتكِ في مراجعة فصل الضرب. لا تترددي في إعادة المحاولة لتصلي إلى التميز الكامل!";
+
+      if (rawScore === 10) {
+        level = "تميّز كامل — الدرجة النهائية!";
+        thanks = "أبدعتِ بكل جدارة! شكراً لكِ على تركيزكِ العالي وإتقانكِ لجميع مهارات فصل الضرب. فخورة جداً بمستواكِ الرائع!";
+      } else if (rawScore >= 8) {
+        level = "ممتازة ومتألقة!";
+        thanks = "شكراً لكِ على جهدكِ الجميل وإجاباتكِ المميزة في فصل الضرب. خطوة صغيرة وتصلين إلى العلامة الكاملة!";
+      } else if (rawScore >= 6) {
+        level = "جيدة جداً — أحسنتِ!";
+        thanks = "شكراً لكِ على اجتهادكِ الرائع! استمري في التدريب وستتقنين جميع المهارات بسهولة.";
+      }
+
+      document.getElementById("certLevel").textContent = level;
+      document.getElementById("certThanks").textContent = thanks;
+
+      const overlay = document.getElementById("resultOverlay");
+      overlay.classList.add("show");
+      overlay.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    function resetSheet() {
+      document.querySelectorAll("input.ans").forEach(i => {
+        i.value = "";
+        i.classList.remove("correct", "wrong");
+      });
+      document.querySelectorAll("input[type='radio']").forEach(r => { r.checked = false; });
+      document.querySelectorAll(".opt-label").forEach(l => l.classList.remove("correct", "wrong"));
+      document.getElementById("resultOverlay").classList.remove("show");
+    }
+  </script>
+</body>
+</html>
